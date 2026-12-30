@@ -4,59 +4,373 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialBook - easy tutorials youtube channel</title>
-    <link rel="stylesheet" href="style.css">
+    <title>SocialBook - Connect with friends</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="main-content">
-        <div class="story-gallery">
-        <div class="story story1">
-            <img src="images/upload.png">
-            <p>post story</p>
+    <nav>
+        <div class="nav-left">
+            <img src="images/logo.png" alt="SocialBook" class="logo">
+            <ul>
+                <li><img src="images/notification.png" alt="Notifications"></li>
+                <li><img src="images/inbox.png" alt="Messages"></li>
+                <li><img src="images/video.png" alt="Watch"></li>
+            </ul>
         </div>
-                <div class="story story2">
-            <img src="images/member-1.png">
-            <p>Alison</p>
+
+        <div class="nav-right">
+            <div class="search-box">
+                <img src="images/search.png" alt="">
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="nav-user-icon online dropdown" id="profileDropdown">
+                <img src="images/profile-pic.png" alt="Profile">
+            </div>
+            <div class="dropdown-menu" id="profileMenu">
+                <a href="#"><img src="images/profile.png" alt="">Your Profile</a>
+                <a href="#"><img src="images/setting.png" alt="">Settings</a>
+                <a href="#"><img src="images/help.png" alt="">Help & Support</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" id="logoutBtn" style="color: var(--danger);"><img src="images/logout.png" alt="">Log Out</a>
+            </div>
+
+            <button class="messages-btn" title="Messages">
+                <img src="images/message.png" alt="">
+                <div class="messages-badge" id="msgBadge">3</div>
+            </button>
+            <button class="theme-toggle" id="themeToggle" title="Dark mode">&#9728;</button>
         </div>
-        <div class="story story3">
-            <img src="images/member-2.png">
-            <p>Jackson</p>
+    </nav>
+
+    <div class="container">
+        <div class="left-sidebar">
+            <div class="imp-links">
+                <a href="#"><img src="images/news.png" alt="">Latest News</a>
+                <a href="#"><img src="images/friends.png" alt="">Friends</a>
+                <a href="#"><img src="images/group.png" alt="">Groups</a>
+                <a href="#"><img src="images/marketplace.png" alt="">Marketplace</a>
+                <a href="#"><img src="images/watch.png" alt="">Watch</a>
+                <a href="#">See More</a>
+            </div>
+
+            <div class="shortcut-links">
+                <p>Your Shortcuts</p>
+                <a href="#"><img src="images/shortcut-1.png" alt="">Web Developers</a>
+                <a href="#"><img src="images/shortcut-2.png" alt="">Web Design course</a>
+                <a href="#"><img src="images/shortcut-3.png" alt="">Full Stack Development</a>
+                <a href="#"><img src="images/shortcut-4.png" alt="">Website Experts</a>
+            </div>
         </div>
-        <div class="story story4">
-            <img src="images/member-3.png">
-            <p>Samona</p>
+
+        <div class="main-content">
+            <div class="story-gallery" id="storyGallery">
+                <div class="story">
+                    <div class="story-ring add" onclick="openStory('You', 'images/upload.png')">
+                        <img src="images/upload.png" alt="Your story">
+                        <span style="font-size: 22px;">+</span>
+                    </div>
+                    <p>Your story</p>
+                </div>
+                <div class="story" onclick="openStory('Alison', 'images/member-1.png')">
+                    <div class="story-ring live">
+                        <img src="images/member-1.png" alt="Alison">
+                        <div class="live-indicator"></div>
+                    </div>
+                    <p>Alison Mina</p>
+                </div>
+                <div class="story" onclick="openStory('Jackson', 'images/member-2.png')">
+                    <div class="story-ring">
+                        <img src="images/member-2.png" alt="Jackson">
+                    </div>
+                    <p>Jackson Aston</p>
+                </div>
+                <div class="story" onclick="openStory('Samona', 'images/member-3.png')">
+                    <div class="story-ring">
+                        <img src="images/member-3.png" alt="Samona">
+                    </div>
+                    <p>Samona Rose</p>
+                </div>
+                <div class="story" onclick="openStory('John', 'images/member-4.png')">
+                    <div class="story-ring">
+                        <img src="images/member-4.png" alt="John">
+                    </div>
+                    <p>John Doe</p>
+                </div>
+                <div class="story" onclick="openStory('Member 5', 'images/member-5.png')">
+                    <div class="story-ring">
+                        <img src="images/member-5.png" alt="Member 5">
+                    </div>
+                    <p>Member 5</p>
+                </div>
+                <div class="story" onclick="openStory('Member 6', 'images/member-6.png')">
+                    <div class="story-ring">
+                        <img src="images/member-6.png" alt="Member 6">
+                    </div>
+                    <p>Member 6</p>
+                </div>
+            </div>
+
+            <div class="write-post-container">
+                <div class="user-profile">
+                    <img src="images/profile-pic.png" alt="You">
+                    <div>
+                        <p>John Nicholson</p>
+                        <small>public</small>
+                    </div>
+                </div>
+
+                <div class="post-input-container">
+                    <textarea id="postText" rows="3" placeholder="What's on your mind, John?"></textarea>
+                    <div id="mediaPreview" class="media-preview hidden">
+                        <img id="previewImg" src="" alt="Preview">
+                        <span class="remove-media" onclick="removeMedia()">&#215;</span>
+                    </div>
+                    <div class="post-options">
+                        <a href="#"><img src="images/live-video.png" alt="">Live Video</a>
+                        <a href="#" onclick="document.getElementById('photoInput').click()"><img src="images/photo.png" alt="">Photo/Video</a>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                        <a href="#"><img src="images/feeling.png" alt="">Feeling</a>
+                    </div>
+                    <div class="post-submit">
+                        <button class="post-btn" id="postBtn" disabled>Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feed" class="post-list">
+                <article class="post-container">
+                    <div class="post-header">
+                        <div class="user-profile">
+                            <img src="images/profile-pic.png" alt="John Nicholson">
+                            <div>
+                                <p>John Nicholson</p>
+                                <span class="post-time">5m ago</span>
+                            </div>
+                        </div>
+                        <button class="more-post" onclick="toggleMenu(this)" title="More">&#8230;</button>
+                        <div class="post-menu hidden">
+                            <a href="#" onclick="editPost(this)">Edit post</a>
+                            <a href="#" onclick="deletePost(this)">Delete post</a>
+                        </div>
+                    </div>
+                    <div class="post-body">Excited to share the new SocialBook redesign! Cleaner layout, dark mode, stories, reactions, and more coming soon. 🚀</div>
+                    <img src="images/cover.png" alt="Post image" class="post-image">
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" onclick="toggleLike(this)">
+                            <img src="images/like.png" alt="Like">
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn comment-btn" onclick="openComments(this)">
+                            <img src="images/comments.png" alt="Comment">
+                            <span>Comment</span>
+                        </button>
+                        <button class="action-btn share-btn" onclick="sharePost(this)">
+                            <img src="images/share.png" alt="Share">
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="post-footer hidden" id="footer-1">
+                        <img src="images/profile-pic.png" alt="You" style="width: 32px; height: 32px; border-radius: 50%;">
+                        <input type="text" placeholder="Write a comment..." onkeypress="handleCommentKey(event, this)">
+                    </div>
+                    <div class="comments-list hidden" id="comments-1"></div>
+                </article>
+
+                <article class="post-container">
+                    <div class="post-header">
+                        <div class="user-profile">
+                            <img src="images/member-1.png" alt="Alison Mina">
+                            <div>
+                                <p>Alison Mina</p>
+                                <span class="post-time">1h ago</span>
+                            </div>
+                        </div>
+                        <button class="more-post" onclick="toggleMenu(this)" title="More">&#8230;</button>
+                        <div class="post-menu hidden">
+                            <a href="#" onclick="editPost(this)">Edit post</a>
+                            <a href="#" onclick="deletePost(this)">Delete post</a>
+                        </div>
+                    </div>
+                    <div class="post-body">Just finished the web design course. Highly recommended! 🎨</div>
+                    <img src="images/feed-image-1.png" alt="Post image" class="post-image">
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" onclick="toggleLike(this)">
+                            <img src="images/like.png" alt="Like">
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn comment-btn" onclick="openComments(this)">
+                            <img src="images/comments.png" alt="Comment">
+                            <span>Comment</span>
+                        </button>
+                        <button class="action-btn share-btn" onclick="sharePost(this)">
+                            <img src="images/share.png" alt="Share">
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="post-footer hidden" id="footer-2">
+                        <img src="images/profile-pic.png" alt="You" style="width: 32px; height: 32px; border-radius: 50%;">
+                        <input type="text" placeholder="Write a comment..." onkeypress="handleCommentKey(event, this)">
+                    </div>
+                    <div class="comments-list hidden" id="comments-2">
+                        <div class="comment">
+                            <img src="images/member-3.png" alt="Samona">
+                            <div class="comment-body">
+                                <div class="comment-header">Samona Rose</div>
+                                <div class="comment-text">Nice work! 👏</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-container">
+                    <div class="post-header">
+                        <div class="user-profile">
+                            <img src="images/member-2.png" alt="Jackson Aston">
+                            <div>
+                                <p>Jackson Aston</p>
+                                <span class="post-time">3h ago</span>
+                            </div>
+                        </div>
+                        <button class="more-post" onclick="toggleMenu(this)" title="More">&#8230;</button>
+                        <div class="post-menu hidden">
+                            <a href="#" onclick="editPost(this)">Edit post</a>
+                            <a href="#" onclick="deletePost(this)">Delete post</a>
+                        </div>
+                    </div>
+                    <div class="post-body">Mobile marketing workshop this weekend at Willson Tech Park. See you there! 📱</div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" onclick="toggleLike(this)">
+                            <img src="images/like.png" alt="Like">
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn comment-btn" onclick="openComments(this)">
+                            <img src="images/comments.png" alt="Comment">
+                            <span>Comment</span>
+                        </button>
+                        <button class="action-btn share-btn" onclick="sharePost(this)">
+                            <img src="images/share.png" alt="Share">
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="post-footer hidden" id="footer-3">
+                        <img src="images/profile-pic.png" alt="You" style="width: 32px; height: 32px; border-radius: 50%;">
+                        <input type="text" placeholder="Write a comment..." onkeypress="handleCommentKey(event, this)">
+                    </div>
+                    <div class="comments-list hidden" id="comments-3"></div>
+                </article>
+
+                <div class="empty-feed" id="emptyFeed" style="display: none;">
+                    <p>No posts yet</p>
+                    <p>Be the first to share something!</p>
+                </div>
+            </div>
         </div>
-        <div class="story story5">
-            <img src="images/member-4.png">
-            <p>John doe</p>
-        </div></div>
-    </div><div class="sidebar-title">
-        <h4>ADVERTISEMENT</h4>
-         <a href="#">CLOSE</a>
+
+        <div class="right-sidebar">
+            <div class="sidebar-title">
+                <h4>Events</h4>
+                <a href="#">See All</a>
+            </div>
+
+            <div class="event">
+                <div class="left-event">
+                    <h3>18</h3>
+                    <span>Mar</span>
+                </div>
+                <div class="right-event">
+                    <h4>Social Media Summit</h4>
+                    <p>Willson Tech Park</p>
+                    <a href="#">More Info</a>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="left-event">
+                    <h3>22</h3>
+                    <span>Jun</span>
+                </div>
+                <div class="right-event">
+                    <h4>Mobile Marketing</h4>
+                    <p>Willson Tech Park</p>
+                    <a href="#">More Info</a>
+                </div>
+            </div>
+
+            <div class="ad-card">
+                <img src="images/advertisement.png" alt="Advertisement">
+                <div class="ad-actions">
+                    <span>Ad</span>
+                    <a href="#">Close</a>
+                </div>
+            </div>
+
+            <div class="sidebar-title">
+                <h4>Conversation</h4>
+                <a href="#">Hide chat</a>
+            </div>
+
+            <div class="online-list">
+                <div class="online">
+                    <img src="images/member-1.png" alt="Alison Mina">
+                </div>
+                <p>Alison Mina</p>
+            </div>
+            <div class="online-list">
+                <div class="online">
+                    <img src="images/member-2.png" alt="Jackson Aston">
+                </div>
+                <p>Jackson Aston</p>
+            </div>
+            <div class="online-list">
+                <div class="online">
+                    <img src="images/member-3.png" alt="Samona Rose">
+                </div>
+                <p>Samona Rose</p>
+            </div>
+            <div class="online-list">
+                <div class="online">
+                    <img src="images/member-5.png" alt="Member 5">
+                </div>
+                <p>Member 5</p>
+            </div>
+        </div>
     </div>
-    <img src="images/advertisement.png" alt="Advertisement" class="advertisement">
-    <div class="sidebar-title">
-        <h4>CONVERSATION</h4>
-        <a href="#">Hide chat</a>
-    </div>
- <div class="online-list">
-        <div class="online">
-            <img src="images/member-1.png" alt="">
+
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Account</h3>
+                <span class="close-modal" onclick="closeModal('profileModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="user-profile" style="justify-content: center; margin-bottom: 20px;">
+                    <img src="images/profile-pic.png" alt="John Nicholson" style="width: 80px; height: 80px;">
+                    <div>
+                        <p>John Nicholson</p>
+                        <small>john@example.com</small>
+                    </div>
+                </div>
+                <a href="#" style="display: block; text-align: center; color: var(--primary); margin-bottom: 12px;">View profile</a>
+                <a href="#" style="display: block; text-align: center; color: var(--primary); margin-bottom: 12px;">Privacy settings</a>
+                <a href="#" style="display: block; text-align: center; color: var(--primary); margin-bottom: 12px;">Help center</a>
+            </div>
         </div>
-        <p>Alison Mina</p>
     </div>
-    <div class="online-list">
-        <div class="online">
-            <img src="images/member-2.png" alt="">
+
+    <div class="story-viewer" id="storyViewer">
+        <div class="story-progress"><div class="story-progress-bar" id="storyProgress"></div></div>
+        <button class="story-close" onclick="closeStory()">&times;</button>
+        <div class="story-viewer-content">
+            <img id="storyImg" src="" alt="Story">
+            <div class="story-user" id="storyUser">User</div>
         </div>
-        <p>Jackson Aston</p>
     </div>
-    <div class="online-list">
-        <div class="online">
-            <img src="images/member-3.png" alt="">
-        </div>
-        <p>Samona Rose</p>
+
+    <div class="nav-mobile">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
     </div>
-    
+
+    <script src="index.js"></script>
 </body>
 </html>
